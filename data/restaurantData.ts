@@ -587,7 +587,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     icon: "Wheat",
     badge: "Comfort Bites",
     badgeType: "primary",
-    image: "/menu/corn.jpg",
+    image: "/menu/corn.png",
     items: [
       {
         id: "corn-onion",
