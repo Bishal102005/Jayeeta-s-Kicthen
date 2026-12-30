@@ -1,11 +1,15 @@
 "use client";
 
 import React from "react";
-import { COMBOS, RESTAURANT_INFO } from "@/data/restaurantData";
+import { COMBOS, RESTAURANT_INFO, ComboOffer } from "@/data/restaurantData";
 import { useCart } from "@/context/CartContext";
 import { Check, MessageCircle, UtensilsCrossed, Dumbbell, SunMedium, Award, Sparkles, Tag, Plus, Minus, ShoppingBag } from "lucide-react";
 
-export const Combos: React.FC = () => {
+interface CombosProps {
+  combos?: ComboOffer[];
+}
+
+export const Combos: React.FC<CombosProps> = ({ combos = COMBOS }) => {
   const { addToCart, updateQuantity, getItemQuantity, openCart } = useCart();
   const renderIcon = (iconName: string, className: string) => {
     switch (iconName) {
@@ -60,7 +64,7 @@ export const Combos: React.FC = () => {
 
         {/* 4 Combo Cards Grid with Food Images */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {COMBOS.map((combo) => {
+          {combos.map((combo) => {
             const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(
               combo.whatsappMessage
             )}`;

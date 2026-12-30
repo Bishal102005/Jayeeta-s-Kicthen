@@ -3,6 +3,7 @@ export type DietType = 'veg' | 'non-veg' | 'egg';
 export interface FoodItem {
   id: string;
   name: string;
+  description: string;
   price: string;
   priceNum: number;
   unit?: string;
@@ -117,10 +118,11 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-special",
         name: "Jayeeta's Kitchen Special Dosa",
+        description: "Crispy fermented rice-lentil crepe stuffed with house-spiced potato masala, paneer, butter, sambar & chutneys.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
-        image: "/hero-special-dosa.jpg",
+        image: "/menu/dosa-special.jpg",
         badge: "Chef's Signature",
         subCategory: "Special Dosa",
       },
@@ -128,6 +130,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-plain",
         name: "Plain Dosa",
+        description: "Crisp fermented rice & urad dal crepe griddled on hot cast iron with spiced sambar & coconut-tomato chutneys.",
         price: "60/-",
         priceNum: 60,
         diet: "veg",
@@ -137,15 +140,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-plain",
         name: "Butter Plain Dosa",
+        description: "Golden fermented rice-lentil crepe brushed with pure melted butter, served with hot sambar & fresh chutneys.",
         price: "70/-",
         priceNum: 70,
         diet: "veg",
-        image: "/menu/dosa-butter-plain.jpg",
+        image: "/menu/dosa-butter-plain.jpeg",
         subCategory: "Plain Dosa",
       },
       {
         id: "dosa-cheese-plain",
         name: "Cheese Plain Dosa",
+        description: "Crispy rice-lentil crepe generously layered with melted cheese, served with sambar & coconut chutney.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
@@ -155,6 +160,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-paneer-plain",
         name: "Paneer Plain Dosa",
+        description: "Crisp rice-lentil crepe filled with spiced grated fresh paneer, herbs, hot sambar & chutneys.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
@@ -164,6 +170,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-cheese-paneer-plain",
         name: "Cheese Paneer Plain Dosa",
+        description: "Golden rice-lentil crepe loaded with spiced grated paneer, melted cheese, sambar & fresh chutneys.",
         price: "115/-",
         priceNum: 115,
         diet: "veg",
@@ -173,6 +180,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-onion-plain",
         name: "Onion Plain Dosa",
+        description: "Crispy fermented rice-lentil crepe topped with crunchy chopped onions, green chillies, sambar & chutneys.",
         price: "75/-",
         priceNum: 75,
         diet: "veg",
@@ -182,6 +190,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-egg-plain",
         name: "Egg Plain Dosa",
+        description: "Crisp rice-lentil crepe glazed with beaten farm egg, cracked black pepper, chopped onions & chutneys.",
         price: "80/-",
         priceNum: 80,
         diet: "egg",
@@ -191,16 +200,18 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-schezwan-plain",
         name: "Schezwan Plain Dosa",
+        description: "Crispy rice-lentil crepe coated with fiery garlic-chilli Schezwan chutney, sambar & fresh dips.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
-        image: "/menu/dosa-schezwan-plain.jpg",
+        image: "/menu/dosa-schezwan-plain.jpeg",
         subCategory: "Plain Dosa",
       },
       // Masala Dosa Varieties
       {
         id: "dosa-masala",
         name: "Masala Dosa",
+        description: "Crispy rice-lentil crepe filled with turmeric-spiced potato-onion mash, curry leaves, sambar & chutneys.",
         price: "75/-",
         priceNum: 75,
         diet: "veg",
@@ -210,15 +221,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-schezwan-masala",
         name: "Schezwan Masala Dosa",
+        description: "Crisp rice crepe layered with spicy Schezwan chilli-garlic paste, spiced potato masala & sambar.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
-        image: "/menu/dosa-schezwan-masala.jpg",
+        image: "/menu/dosa-schezwan-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
         id: "dosa-mayonnaise-masala",
         name: "Mayonnaise Masala Dosa",
+        description: "Golden crisp dosa stuffed with spiced potato masala, creamy mayonnaise, sambar & fresh chutneys.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
@@ -228,6 +241,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-paneer-masala",
         name: "Paneer Masala Dosa",
+        description: "Crispy rice-lentil crepe stuffed with spiced potato mash, soft crumbled paneer, sambar & chutneys.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -237,6 +251,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-cheese-masala",
         name: "Cheese Masala Dosa",
+        description: "Crisp fermented crepe filled with spiced potato masala, melted mozzarella-cheddar blend & sambar.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -246,6 +261,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-cheese-paneer-masala",
         name: "Cheese Paneer Masala Dosa",
+        description: "Golden dosa packed with spiced potato mash, crumbled paneer, melted cheese, sambar & chutneys.",
         price: "130/-",
         priceNum: 130,
         diet: "veg",
@@ -255,6 +271,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-schezwan-paneer-masala",
         name: "Schezwan Paneer Masala Dosa",
+        description: "Spicy Schezwan-glazed dosa stuffed with fresh paneer cubes, spiced potato masala & hot sambar.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -264,6 +281,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-egg-masala",
         name: "Egg Masala Dosa",
+        description: "Crisp rice-lentil crepe layered with beaten farm egg, spiced potato masala, black pepper & sambar.",
         price: "90/-",
         priceNum: 90,
         diet: "egg",
@@ -273,6 +291,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-egg-cheese-masala",
         name: "Egg Cheese Masala Dosa",
+        description: "Golden dosa cooked with farm egg, gooey melted cheese, spiced potato mash, sambar & chutneys.",
         price: "120/-",
         priceNum: 120,
         diet: "egg",
@@ -282,44 +301,49 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-chicken-masala",
         name: "Chicken Masala Dosa",
+        description: "Crispy rice-lentil crepe stuffed with roasted shredded chicken, spiced potato masala, herbs & sambar.",
         price: "120/-",
         priceNum: 120,
         diet: "non-veg",
-        image: "/menu/dosa-chicken-masala.jpg",
+        image: "/menu/dosa-chicken-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
         id: "dosa-chicken-cheese-masala",
         name: "Chicken Cheese Masala Dosa",
+        description: "Crisp dosa loaded with spiced tender chicken, melted cheese, potato masala, sambar & chutneys.",
         price: "150/-",
         priceNum: 150,
         diet: "non-veg",
-        image: "/menu/dosa-chicken-cheese-masala.jpg",
+        image: "/menu/dosa-chicken-cheese-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
         id: "dosa-chicken-egg-cheese-masala",
         name: "Chicken Egg Cheese Masala Dosa",
+        description: "Hearty crisp dosa stuffed with spiced chicken, farm egg, melted cheese, potato masala & sambar.",
         price: "165/-",
         priceNum: 165,
         diet: "non-veg",
-        image: "/menu/dosa-chicken-egg-cheese-masala.jpg",
+        image: "/menu/dosa-chicken-egg-cheese-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       // Butter Masala Dosa Varieties
       {
         id: "dosa-butter-masala",
         name: "Butter Masala Dosa",
+        description: "Pure butter-roasted crispy crepe filled with spiced potato-onion masala, sambar & fresh chutneys.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
-        image: "/menu/dosa-butter-masala.jpg",
+        image: "/menu/dosa-butter-masala.jpeg",
         badge: "Crowd Favorite",
         subCategory: "Butter Masala Dosa",
       },
       {
         id: "dosa-butter-paneer-masala",
         name: "Butter Paneer Masala Dosa",
+        description: "Butter-seared crispy dosa stuffed with spiced paneer, turmeric potato mash, sambar & chutneys.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -329,6 +353,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-schezwan-paneer-masala",
         name: "Butter Schezwan Paneer Masala Dosa",
+        description: "Butter-roasted dosa layered with zesty Schezwan sauce, fresh paneer, potato masala & sambar.",
         price: "120/-",
         priceNum: 120,
         diet: "veg",
@@ -338,6 +363,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-cheese-masala",
         name: "Butter Cheese Masala Dosa",
+        description: "Rich butter-roasted crisp dosa filled with spiced potato masala, melted cheese & coconut chutney.",
         price: "120/-",
         priceNum: 120,
         diet: "veg",
@@ -347,6 +373,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-paneer-cheese-masala",
         name: "Butter Paneer, Cheese Masala Dosa",
+        description: "Butter-glazed dosa loaded with crumbled paneer, melted cheese, spiced potato mash & sambar.",
         price: "140/-",
         priceNum: 140,
         diet: "veg",
@@ -356,6 +383,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-schezwan-paneer-cheese-masala",
         name: "Butter Schezwan Paneer Cheese Masala Dosa",
+        description: "Butter-roasted dosa packed with Schezwan chutney, paneer, melted cheese, potato masala & sambar.",
         price: "160/-",
         priceNum: 160,
         diet: "veg",
@@ -366,6 +394,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-egg-masala",
         name: "Butter Egg Masala Dosa",
+        description: "Butter-roasted dosa glazed with beaten farm egg, spiced potato masala, pepper & hot sambar.",
         price: "100/-",
         priceNum: 100,
         diet: "egg",
@@ -375,19 +404,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "dosa-butter-chicken-masala",
         name: "Butter Chicken Masala Dosa",
+        description: "Butter-seared crispy crepe stuffed with spiced shredded chicken, potato masala, herbs & sambar.",
         price: "130/-",
         priceNum: 130,
         diet: "non-veg",
-        image: "/menu/dosa-butter-chicken-masala.jpg",
+        image: "/menu/dosa-butter-chicken-masala.jpeg",
         subCategory: "Butter Masala Dosa",
       },
       {
         id: "dosa-butter-cheese-chicken-masala",
         name: "Butter Cheese Chicken Masala Dosa",
+        description: "Rich butter dosa loaded with spiced tender chicken, melted cheese, potato masala & chutneys.",
         price: "160/-",
         priceNum: 160,
         diet: "non-veg",
-        image: "/menu/dosa-butter-cheese-chicken-masala.jpg",
+        image: "/menu/dosa-butter-cheese-chicken-masala.jpeg",
         badge: "Special",
         subCategory: "Butter Masala Dosa",
       },
@@ -406,6 +437,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "idli-classic",
         name: "Idli",
+        description: "Pillow-soft steamed rice & urad dal cakes served with aromatic sambar & fresh coconut chutney.",
         unit: "2 pcs",
         price: "40/-",
         priceNum: 40,
@@ -416,6 +448,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "idli-butter",
         name: "Butter Idli",
+        description: "Warm fermented rice-lentil idlis glazed with melted butter, served with hot sambar & coconut chutney.",
         unit: "2 pcs",
         price: "50/-",
         priceNum: 50,
@@ -425,6 +458,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "idli-fried",
         name: "Fried Idli",
+        description: "Golden pan-tossed idli pieces tempered with mustard seeds, curry leaves, ghee, onions & podi spices.",
         unit: "2 pcs",
         price: "70/-",
         priceNum: 70,
@@ -442,44 +476,49 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     icon: "CircleDot",
     badge: "Tawa Thick",
     badgeType: "secondary",
-    image: "/menu/uttapam.jpg",
+    image: "/menu/uttapam.jpeg",
     items: [
       {
         id: "uttapam-classic",
         name: "Uttapam",
+        description: "Thick fermented rice-lentil pancake topped with chopped onions, tomatoes, coriander & green chillies.",
         price: "75/-",
         priceNum: 75,
         diet: "veg",
-        image: "/menu/uttapam-classic.jpg",
+        image: "/menu/uttapam-classic.png",
       },
       {
         id: "uttapam-butter",
         name: "Butter Uttapam",
+        description: "Savory vegetable-studded rice-lentil pancake pan-roasted in pure melted butter with sambar & chutneys.",
         price: "85/-",
         priceNum: 85,
         diet: "veg",
-        image: "/menu/uttapam-butter.jpg",
+        image: "/menu/uttapam-butter.png",
       },
       {
         id: "uttapam-cheese",
         name: "Cheese Uttapam",
+        description: "Soft griddled onion-tomato uttapam topped with melted cheese, mild herbs, sambar & chutneys.",
         price: "105/-",
         priceNum: 105,
         diet: "veg",
-        image: "/menu/uttapam-cheese.jpg",
+        image: "/menu/uttapam-cheese.jpeg",
       },
       {
         id: "uttapam-butter-cheese",
         name: "Butter Cheese Uttapam",
+        description: "Butter-seared thick rice pancake layered with veggies, gooey melted cheese, sambar & chutneys.",
         price: "120/-",
         priceNum: 120,
         diet: "veg",
-        image: "/menu/uttapam-butter-cheese.jpg",
+        image: "/menu/uttapam-butter-cheese.jpeg",
         badge: "Loaded",
       },
       {
         id: "uttapam-paneer",
         name: "Paneer Uttapam",
+        description: "Thick rice-lentil pancake topped with spiced crumbled paneer, diced onions, tomatoes & fresh herbs.",
         price: "95/-",
         priceNum: 95,
         diet: "veg",
@@ -488,6 +527,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "uttapam-butter-paneer",
         name: "Butter Paneer Uttapam",
+        description: "Butter-roasted uttapam loaded with fresh spiced paneer, crisp onions, tomatoes, sambar & chutneys.",
         price: "105/-",
         priceNum: 105,
         diet: "veg",
@@ -496,6 +536,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "uttapam-cheese-paneer",
         name: "Cheese Paneer Uttapam",
+        description: "Thick tawa uttapam topped with spiced paneer, melted cheese, sweet onions, tomatoes & herbs.",
         price: "130/-",
         priceNum: 130,
         diet: "veg",
@@ -517,16 +558,18 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "vada-sambar",
         name: "Sambar Vada",
+        description: "Crispy urad dal lentil fritters spiced with ginger, pepper & curry leaves, dunked in piping hot sambar.",
         unit: "2 pcs",
         price: "70/-",
         priceNum: 70,
         diet: "veg",
-        image: "/menu/vada-sambar.jpg",
+        image: "/menu/vada-sambar.jpeg",
         badge: "Dipped in Sambar",
       },
       {
         id: "vada-dahi",
         name: "Dahi Vada",
+        description: "Soft soaked lentil vadas topped with chilled creamy curd, sweet tamarind chutney, cumin & crisp sev.",
         unit: "2 pcs",
         price: "65/-",
         priceNum: 65,
@@ -549,6 +592,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "corn-onion",
         name: "Onion Corn",
+        description: "Tender steamed sweet corn kernels tossed with crunchy chopped onions, chaat masala & fresh lime.",
         price: "55/-",
         priceNum: 55,
         diet: "veg",
@@ -557,6 +601,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "corn-butter",
         name: "Butter Corn",
+        description: "Hot juicy sweet corn sautéed in pure melted butter with cracked black pepper, salt & tangy lemon.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -565,6 +610,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "corn-cheese",
         name: "Cheese Corn",
+        description: "Steamed sweet corn tossed in butter, rich melted cheese, aromatic herbs & gentle spice seasoning.",
         price: "90/-",
         priceNum: 90,
         diet: "veg",
@@ -586,15 +632,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "chaat-papdi",
         name: "Papdi Chaat",
+        description: "Crisp flour papdis layered with spiced potatoes, chilled curd, sweet tamarind, mint chutney & sev.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
-        image: "/menu/chaat-papdi.jpg",
+        image: "/menu/chaat-papdi.jpeg",
         badge: "Classic",
       },
       {
         id: "chaat-mixed",
         name: "Mixed Chaat",
+        description: "Chatpata medley of crunchy papdi, boiled chickpeas, spiced potato, onions, curd, chutneys & masala sev.",
         price: "75/-",
         priceNum: 75,
         diet: "veg",
@@ -603,15 +651,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "chaat-shingara",
         name: "Shingara Chaat",
+        description: "Crushed crispy Bengali shingara topped with warm ghugni, chilled curd, onions, chutneys & crisp sev.",
         price: "55/-",
         priceNum: 55,
         diet: "veg",
-        image: "/menu/chaat-shingara.jpg",
+        image: "/menu/chaat-shingara.jpeg",
         badge: "Bengali Delight",
       },
       {
         id: "chaat-cheese-papdi",
         name: "Cheese Papdi Chaat",
+        description: "Crisp papdi chaat loaded with spiced potatoes, sweet curd, tangy chutneys, grated cheese & sev.",
         price: "95/-",
         priceNum: 95,
         diet: "veg",
@@ -620,15 +670,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "chaat-chicken-papdi",
         name: "Chicken Papdi Chaat",
+        description: "Crunchy papdi chaat topped with spiced shredded chicken, chilled curd, onions, mint-tamarind dips & sev.",
         price: "95/-",
         priceNum: 95,
         diet: "non-veg",
-        image: "/menu/chaat-chicken-papdi.jpg",
+        image: "/menu/chaat-chicken-papdi.jpeg",
         badge: "House Special",
       },
       {
         id: "chaat-chocolate-papdi",
         name: "Chocolate Papdi Chaat",
+        description: "Sweet crispy papdi wafers drizzled with rich melted chocolate sauce, whipped cream & sweet crunchies.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
@@ -650,6 +702,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-single",
         name: "Omelette",
+        description: "Fresh farm egg whisked with finely chopped onions, green chillies, coriander & cracked black pepper.",
         price: "20/-",
         priceNum: 20,
         diet: "egg",
@@ -658,6 +711,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-double",
         name: "Double Eggs Omelette",
+        description: "Fluffy two-egg omelette pan-seared with onions, green chillies, fresh coriander & black pepper.",
         price: "40/-",
         priceNum: 40,
         diet: "egg",
@@ -666,15 +720,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-oats",
         name: "Oats Omelette",
+        description: "Wholesome farm eggs beaten with rolled oats, diced onions, tomatoes, green chillies & garden herbs.",
         price: "55/-",
         priceNum: 55,
         diet: "egg",
-        image: "/menu/omelette-oats.jpg",
+        image: "/menu/omelette-oats.jpeg",
         badge: "Healthy Choice",
       },
       {
         id: "omelette-cheese",
         name: "Cheese Omelette",
+        description: "Soft whisked farm egg omelette folded around rich melted cheese, herbs & freshly ground pepper.",
         price: "60/-",
         priceNum: 60,
         diet: "egg",
@@ -683,6 +739,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-chicken",
         name: "Chicken Omelette",
+        description: "Protein-packed farm egg omelette stuffed with spiced minced chicken, sautéed onions & fresh herbs.",
         price: "70/-",
         priceNum: 70,
         diet: "non-veg",
@@ -691,6 +748,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-chicken-cheese",
         name: "Chicken Cheese Omelette",
+        description: "Fluffy egg omelette filled with tender spiced chicken, gooey melted cheese, onions & black pepper.",
         price: "90/-",
         priceNum: 90,
         diet: "non-veg",
@@ -700,15 +758,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "omelette-pizza",
         name: "Pizza Omelette",
+        description: "Thick pan-seared egg omelette topped with tangy pizza sauce, melted cheese, sweet corn, onions & oregano.",
         price: "95/-",
         priceNum: 95,
         diet: "egg",
-        image: "/menu/omelette-pizza.jpg",
+        image: "/menu/omelette-pizza.jpeg",
         badge: "Special",
       },
       {
         id: "omelette-mayonnaise",
         name: "Mayonnaise Omelette",
+        description: "Fluffy golden egg omelette layered with creamy mayonnaise, crisp chopped onions & crushed black pepper.",
         price: "70/-",
         priceNum: 70,
         diet: "egg",
@@ -724,15 +784,16 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     icon: "Layers",
     badge: "Regional Special",
     badgeType: "secondary",
-    image: "/menu/chakuli.jpg",
+    image: "/menu/chakuli.jpeg",
     items: [
       {
         id: "chakuli-ghugni",
         name: "Chakuli + Ghugni",
+        description: "Soft fermented rice & black gram crepes served with slow-cooked spiced yellow pea ghugni & onions.",
         price: "30/-",
         priceNum: 30,
         diet: "veg",
-        image: "/menu/chakuli-ghugni.jpg",
+        image: "/menu/chakuli-ghugni.jpeg",
         badge: "Authentic Comfort",
       },
     ],
@@ -750,6 +811,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-vanilla",
         name: "Vanilla Milkshake",
+        description: "Chilled whole milk whipped with creamy vanilla ice cream, sugar & pure Madagascar vanilla essence.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -758,6 +820,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-chocolate",
         name: "Chocolate Milkshake",
+        description: "Thick chilled milk blended with rich cocoa, dark chocolate syrup & velvety chocolate ice cream.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -766,6 +829,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-pan",
         name: "Pan Milkshake",
+        description: "Creamy chilled milk blended with fresh betel leaves, sweet rose gulkand, fennel seeds & cream.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -775,6 +839,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-mango",
         name: "Mango Milkshake",
+        description: "Thick chilled milk whipped with ripe sweet mango pulp, rich ice cream & a hint of cardamom.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -783,6 +848,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-orange",
         name: "Orange Milkshake",
+        description: "Refreshing chilled milk blended with tangy sweet orange crush, smooth cream & vanilla ice cream.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -791,6 +857,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-banana",
         name: "Banana Milkshake",
+        description: "Thick velvety shake blended with ripe fresh bananas, chilled milk, vanilla ice cream & subtle honey.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -799,6 +866,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-badam",
         name: "Badam Milkshake",
+        description: "Chilled rich milk blended with roasted almonds, aromatic green cardamom, saffron strands & cream.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -808,6 +876,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-oreo",
         name: "Oreo Milkshake",
+        description: "Thick creamy milkshake blended with crushed chocolate Oreo cookies, chilled milk & vanilla ice cream.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -817,6 +886,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-butterscotch",
         name: "Butterscotch Milkshake",
+        description: "Creamy chilled milk whipped with caramelized butterscotch sauce, ice cream & crunchy praline bits.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -825,14 +895,16 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-strawberry",
         name: "Strawberry Milkshake",
+        description: "Velvety chilled milk blended with sweet strawberry puree, berry crush & creamy ice cream.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
-        image: "/menu/shake-strawberry.jpg",
+        image: "/menu/shake-strawberry.jpeg",
       },
       {
         id: "shake-blueberry",
         name: "Blueberry Milkshake",
+        description: "Thick chilled milk whipped with tangy wild blueberry compote, sweet cream & vanilla ice cream.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -842,6 +914,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "shake-roohafza",
         name: "Rooh Afza Milkshake",
+        description: "Chilled creamy milk infused with fragrant rose Rooh Afza syrup, ice cream & cooling herbal notes.",
         price: "110/-",
         priceNum: 110,
         diet: "veg",
@@ -863,6 +936,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-lemon-soda",
         name: "Lemon Soda",
+        description: "Chilled sparkling soda mixed with freshly squeezed lime juice, sugar syrup, rock salt & ice.",
         price: "40/-",
         priceNum: 40,
         diet: "veg",
@@ -871,6 +945,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-chili-lemon",
         name: "Chili & Lemon Mojito",
+        description: "Zesty fresh lime & slit green chilli muddled with crisp mint leaves, crushed ice & sparkling soda.",
         price: "50/-",
         priceNum: 50,
         diet: "veg",
@@ -880,6 +955,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-blue-lagoon",
         name: "Blue Lagoon",
+        description: "Vibrant blue curaçao syrup shaken with fresh lemon juice, garden mint, crushed ice & fizzy soda.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
@@ -889,6 +965,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-mango",
         name: "Mango Mojito",
+        description: "Sweet Alphonso mango pulp muddled with fresh mint sprigs, tangy lime juice, ice & sparkling soda.",
         price: "60/-",
         priceNum: 60,
         diet: "veg",
@@ -897,6 +974,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-orange",
         name: "Orange Mojito",
+        description: "Tangy citrus orange crush mixed with muddled garden mint, fresh lime, ice crystals & fizzy soda.",
         price: "60/-",
         priceNum: 60,
         diet: "veg",
@@ -905,6 +983,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-blueberry",
         name: "Blueberry Mojito",
+        description: "Sweet-tart wild blueberry crush muddled with fresh mint, lime wedges, crushed ice & sparkling soda.",
         price: "60/-",
         priceNum: 60,
         diet: "veg",
@@ -913,6 +992,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-strawberry",
         name: "Strawberry Mojito",
+        description: "Fresh strawberry puree muddled with crisp mint leaves, zesty lime juice, ice & sparkling soda.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
@@ -921,6 +1001,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-blue-lagoon-fruti",
         name: "Blue Lagoon & Fruti",
+        description: "Chilled blue curaçao fizz loaded with diced tropical fruits, garden mint, lime & crushed ice.",
         price: "100/-",
         priceNum: 100,
         diet: "veg",
@@ -930,6 +1011,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-kala-khatta",
         name: "Kala Khatta",
+        description: "Tangy jamun kala khatta syrup blended with black salt, roasted cumin, lime, ice & fizzy soda.",
         price: "80/-",
         priceNum: 80,
         diet: "veg",
@@ -939,6 +1021,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "mojito-roohafza",
         name: "Rooh Afza Mojito",
+        description: "Fragrant rose Rooh Afza cooler blended with muddled mint leaves, lemon juice, ice & sparkling soda.",
         price: "70/-",
         priceNum: 70,
         diet: "veg",
@@ -959,6 +1042,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-plain",
         name: "Plain Lassi",
+        description: "Thick hand-churned fresh curd whisked with chilled sugar syrup, aromatic cardamom & malai.",
         price: "30/-",
         priceNum: 30,
         diet: "veg",
@@ -968,6 +1052,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-honey",
         name: "Honey Lassi",
+        description: "Velvety hand-churned fresh yogurt naturally sweetened with pure golden honey & green cardamom.",
         price: "45/-",
         priceNum: 45,
         diet: "veg",
@@ -976,6 +1061,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-badam",
         name: "Badam Lassi",
+        description: "Rich chilled curd churned with ground roasted almonds, saffron strands, cardamom & slivered nuts.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -985,6 +1071,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-mango",
         name: "Mango Lassi",
+        description: "Thick creamy yogurt blended with ripe Alphonso mango pulp, sugar & aromatic green cardamom.",
         price: "55/-",
         priceNum: 55,
         diet: "veg",
@@ -994,6 +1081,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-chocolate",
         name: "Chocolate Lassi",
+        description: "Creamy hand-churned sweet curd blended with rich cocoa powder & smooth chocolate syrup.",
         price: "55/-",
         priceNum: 55,
         diet: "veg",
@@ -1002,6 +1090,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-orange",
         name: "Orange Lassi",
+        description: "Chilled whisked yogurt blended with tangy sweet orange pulp, sugar syrup & citrus zest.",
         price: "55/-",
         priceNum: 55,
         diet: "veg",
@@ -1010,6 +1099,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-strawberry",
         name: "Strawberry Lassi",
+        description: "Velvety chilled curd churned with sweet strawberry puree, berry crush & fresh cream.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -1018,6 +1108,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-blueberry",
         name: "Blueberry Lassi",
+        description: "Creamy hand-churned curd whisked with tangy wild blueberry compote & chilled milk cream.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -1026,6 +1117,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-pan",
         name: "Pan Lassi",
+        description: "Chilled churned yogurt blended with fresh betel leaf, sweet rose gulkand & aromatic fennel.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -1035,6 +1127,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "lassi-butterscotch",
         name: "Butterscotch Lassi",
+        description: "Creamy sweet curd whipped with rich caramelized butterscotch syrup & crunchy praline nuts.",
         price: "65/-",
         priceNum: 65,
         diet: "veg",
@@ -1055,6 +1148,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "ref-aam-panna-regular",
         name: "Aam Panna (Regular)",
+        description: "Roasted raw green mango pulp blended with fresh mint, roasted cumin, black salt & jaggery.",
         price: "15/-",
         priceNum: 15,
         unit: "Regular Glass",
@@ -1065,6 +1159,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "ref-aam-panna-large",
         name: "Aam Panna (Large)",
+        description: "Large chilled glass of roasted green mango pulp with garden mint, roasted cumin & black salt.",
         price: "20/-",
         priceNum: 20,
         unit: "Large Glass",
@@ -1075,6 +1170,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "ref-lemon-water",
         name: "Lemon Water",
+        description: "Chilled purified water mixed with freshly squeezed lemon juice, sugar & soothing black salt.",
         price: "20/-",
         priceNum: 20,
         diet: "veg",
@@ -1083,6 +1179,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "ref-masala-kola",
         name: "Masala Kola",
+        description: "Chilled fizzy cola spiced with tangy chaat masala, roasted cumin, black salt & fresh lime juice.",
         price: "50/-",
         priceNum: 50,
         diet: "veg",
@@ -1092,6 +1189,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: "ref-cold-coffee",
         name: "Cold Coffee",
+        description: "Rich roasted coffee brewed and blended with chilled milk, sugar, cocoa dust & creamy froth.",
         price: "50/-",
         priceNum: 50,
         diet: "veg",

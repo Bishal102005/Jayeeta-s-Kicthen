@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/Navbar";
@@ -13,10 +11,19 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { FloatingCartBar } from "@/components/FloatingCartBar";
+import {
+  getResolvedMenuCategories,
+  getResolvedCombos,
+  buildMenuImageMap,
+} from "@/lib/menuImages";
 
 export default function Home() {
+  const menuCategories = getResolvedMenuCategories();
+  const combos = getResolvedCombos();
+  const imageOverrides = buildMenuImageMap(menuCategories, combos);
+
   return (
-    <CartProvider>
+    <CartProvider imageOverrides={imageOverrides}>
       <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#0B0B0B] text-[#F5F1EA] flex flex-col selection:bg-[#E4572E] selection:text-white">
         {/* Top Navigation Bar with Cart Badge */}
         <Navbar />
@@ -28,10 +35,10 @@ export default function Home() {
         <About />
 
         {/* Handcrafted Menu Offerings with Add to Cart */}
-        <Menu />
+        <Menu categories={menuCategories} />
 
         {/* Today's Combos with Add Combo to Cart */}
-        <Combos />
+        <Combos combos={combos} />
 
         {/* Visual Delicacies Gallery */}
         <Gallery />

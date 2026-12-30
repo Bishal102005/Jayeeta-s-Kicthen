@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import {
   MENU_CATEGORIES,
   RESTAURANT_INFO,
+  MenuCategory,
   FoodItem,
   DietType,
 } from "@/data/restaurantData";
@@ -30,7 +31,11 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export const Menu: React.FC = () => {
+interface MenuProps {
+  categories?: MenuCategory[];
+}
+
+export const Menu: React.FC<MenuProps> = ({ categories = MENU_CATEGORIES }) => {
   const { addToCart, updateQuantity, getItemQuantity, totalCount, totalAmount, openCart } = useCart();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [dietFilter, setDietFilter] = useState<"all" | DietType>("all");
@@ -99,14 +104,14 @@ export const Menu: React.FC = () => {
 
   // Total items counter
   const totalItemCount = useMemo(() => {
-    return MENU_CATEGORIES.reduce((acc, cat) => acc + cat.items.length, 0);
-  }, []);
+    return categories.reduce((acc, cat) => acc + cat.items.length, 0);
+  }, [categories]);
 
   // Filter categories and items based on search and filters
   const filteredCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return MENU_CATEGORIES.map((cat) => {
+    return categories.map((cat) => {
       // Check if this category is selected
       if (activeCategory !== "all" && cat.id !== activeCategory) {
         return { ...cat, items: [] };
@@ -123,11 +128,12 @@ export const Menu: React.FC = () => {
         if (!query) return true;
 
         const nameMatch = item.name.toLowerCase().includes(query);
+        const descMatch = item.description?.toLowerCase().includes(query);
         const subCatMatch = item.subCategory?.toLowerCase().includes(query);
         const catMatch = cat.name.toLowerCase().includes(query);
         const badgeMatch = item.badge?.toLowerCase().includes(query);
 
-        return nameMatch || subCatMatch || catMatch || badgeMatch;
+        return nameMatch || descMatch || subCatMatch || catMatch || badgeMatch;
       });
 
       return {
@@ -135,7 +141,7 @@ export const Menu: React.FC = () => {
         items: matchedItems,
       };
     }).filter((cat) => cat.items.length > 0);
-  }, [activeCategory, dietFilter, searchQuery]);
+  }, [categories, activeCategory, dietFilter, searchQuery]);
 
   const totalFilteredCount = useMemo(() => {
     return filteredCategories.reduce((acc, cat) => acc + cat.items.length, 0);
@@ -299,7 +305,7 @@ export const Menu: React.FC = () => {
             All Items ({totalItemCount})
           </button>
 
-          {MENU_CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
@@ -477,7 +483,7 @@ export const Menu: React.FC = () => {
     return (
       <div
         key={item.id}
-        className="rounded-2xl p-3 sm:p-3.5 bg-[#161616]/95 border border-white/[0.08] hover:border-[#F4B860]/40 flex items-center justify-between gap-3 group transition-all duration-300 hover:bg-[#1E1E1E] shadow-sm hover:shadow-xl"
+        className="rounded-2xl p-3.5 sm:p-4 bg-[#161616]/95 border border-white/[0.08] hover:border-[#F4B860]/40 flex items-start justify-between gap-3 group transition-all duration-300 hover:bg-[#1E1E1E] shadow-sm hover:shadow-xl h-full"
       >
         {/* Left: Dish Information */}
         <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
@@ -491,12 +497,18 @@ export const Menu: React.FC = () => {
               )}
             </div>
 
-            <h5 className="font-serif text-sm sm:text-base font-semibold text-[#F5F1EA] group-hover:text-[#F4B860] transition-colors line-clamp-1">
+            <h5 className="font-serif text-sm sm:text-base font-semibold text-[#F5F1EA] group-hover:text-[#F4B860] transition-colors leading-snug">
               {item.name}
             </h5>
 
+            {item.description && (
+              <p className="text-[11px] sm:text-xs text-[#A8A29A] leading-relaxed mt-1.5">
+                {item.description}
+              </p>
+            )}
+
             {item.unit && (
-              <span className="text-[11px] text-[#A8A29A] font-medium block mt-0.5">
+              <span className="text-[10px] sm:text-[11px] text-[#F4B860]/80 font-medium block mt-1">
                 Serving: {item.unit}
               </span>
             )}

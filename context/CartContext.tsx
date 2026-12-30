@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  useSyncExternalStore,
+  useCallback,
+} from "react";
 import { FoodItem, ComboOffer } from "@/data/restaurantData";
 
 export interface CartItem {
@@ -32,62 +39,103 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = "jayeetas_kitchen_cart_v1";
+const CART_EVENT = "jayeetas_kitchen_cart_change";
+const EMPTY_CART: CartItem[] = [];
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
+let cachedRaw: string | null = null;
+let cachedCart: CartItem[] = EMPTY_CART;
+
+function sanitizeStoredItem(it: CartItem): CartItem {
+  if (it.price === 1520 || it.id === "ref-aam-panna") {
+    return {
+      ...it,
+      id: "ref-aam-panna-regular",
+      name: "Aam Panna (Regular)",
+      price: 15,
+      unit: "Regular Glass",
+    };
+  }
+  return it;
+}
+
+function getCartSnapshot(): CartItem[] {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (raw === cachedRaw) return cachedCart;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedCart = EMPTY_CART;
+      return cachedCart;
+    }
+    const parsed = JSON.parse(raw);
+    cachedCart = Array.isArray(parsed) ? parsed.map(sanitizeStoredItem) : EMPTY_CART;
+    return cachedCart;
+  } catch {
+    return EMPTY_CART;
+  }
+}
+
+function getServerCartSnapshot(): CartItem[] {
+  return EMPTY_CART;
+}
+
+function subscribeToCart(callback: () => void): () => void {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CART_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CART_EVENT, callback);
+  };
+}
+
+function persistCart(nextItems: CartItem[]): void {
+  try {
+    const raw = JSON.stringify(nextItems);
+    cachedRaw = raw;
+    cachedCart = nextItems;
+    localStorage.setItem(CART_STORAGE_KEY, raw);
+    window.dispatchEvent(new Event(CART_EVENT));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+interface CartProviderProps {
+  children: React.ReactNode;
+  imageOverrides?: Record<string, string>;
+}
+
+export const CartProvider: React.FC<CartProviderProps> = ({ children, imageOverrides }) => {
+  const storedItems = useSyncExternalStore(
+    subscribeToCart,
+    getCartSnapshot,
+    getServerCartSnapshot
+  );
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
-  const [isHydrated, setIsHydrated] = useState<boolean>(false);
 
-  // Load from localStorage on mount
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          // Auto-fix any stale 1520 price from older session
-          const cleaned = parsed.map((it: CartItem) => {
-            if (it.price === 1520 || it.id === "ref-aam-panna") {
-              return {
-                ...it,
-                id: "ref-aam-panna-regular",
-                name: "Aam Panna (Regular)",
-                price: 15,
-                unit: "Regular Glass",
-              };
-            }
-            return it;
-          });
-          setItems(cleaned);
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    } finally {
-      setIsHydrated(true);
-    }
-  }, []);
+  const items = useMemo(() => {
+    if (!imageOverrides) return storedItems;
+    return storedItems.map((it) => {
+      const resolvedImage = imageOverrides[it.id];
+      return resolvedImage && resolvedImage !== it.image
+        ? { ...it, image: resolvedImage }
+        : it;
+    });
+  }, [storedItems, imageOverrides]);
 
-  // Save to localStorage whenever items change
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [items, isHydrated]);
-
-  const addToCart = (item: FoodItem | ComboOffer | CartItem) => {
-    setItems((prevItems) => {
-      const existing = prevItems.find((it) => it.id === item.id);
+  const addToCart = useCallback(
+    (item: FoodItem | ComboOffer | CartItem) => {
+      const current = getCartSnapshot();
+      const existing = current.find((it) => it.id === item.id);
       if (existing) {
-        return prevItems.map((it) =>
-          it.id === item.id ? { ...it, quantity: it.quantity + 1 } : it
+        persistCart(
+          current.map((it) =>
+            it.id === item.id ? { ...it, quantity: it.quantity + 1 } : it
+          )
         );
+        return;
       }
 
-      // Check if it's a ComboOffer (has items array and title)
       const isComboOffer = "items" in item && "title" in item;
       let parsedPrice = 0;
       if ("priceNum" in item && typeof (item as FoodItem).priceNum === "number") {
@@ -99,46 +147,49 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         parsedPrice = matches ? parseInt(matches[0], 10) : 0;
       }
 
-      // Safeguard against any legacy 1520 glitch
       if (parsedPrice === 1520) parsedPrice = 15;
 
       const newItem: CartItem = {
         id: item.id,
         name: isComboOffer ? (item as ComboOffer).title : (item as FoodItem).name,
         price: parsedPrice,
-        image: item.image,
+        image: imageOverrides?.[item.id] ?? item.image,
         quantity: 1,
         diet: (item as FoodItem).diet || "veg",
         unit: (item as FoodItem).unit,
         isCombo: isComboOffer,
       };
 
-      return [...prevItems, newItem];
-    });
-  };
+      persistCart([...current, newItem]);
+    },
+    [imageOverrides]
+  );
 
-  const removeFromCart = (id: string) => {
-    setItems((prevItems) => prevItems.filter((it) => it.id !== id));
-  };
+  const removeFromCart = useCallback((id: string) => {
+    persistCart(getCartSnapshot().filter((it) => it.id !== id));
+  }, []);
 
-  const updateQuantity = (id: string, quantity: number) => {
+  const updateQuantity = useCallback((id: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(id);
+      persistCart(getCartSnapshot().filter((it) => it.id !== id));
       return;
     }
-    setItems((prevItems) =>
-      prevItems.map((it) => (it.id === id ? { ...it, quantity } : it))
+    persistCart(
+      getCartSnapshot().map((it) => (it.id === id ? { ...it, quantity } : it))
     );
-  };
+  }, []);
 
-  const clearCart = () => {
-    setItems([]);
-  };
+  const clearCart = useCallback(() => {
+    persistCart([]);
+  }, []);
 
-  const getItemQuantity = (id: string): number => {
-    const found = items.find((it) => it.id === id);
-    return found ? found.quantity : 0;
-  };
+  const getItemQuantity = useCallback(
+    (id: string): number => {
+      const found = items.find((it) => it.id === id);
+      return found ? found.quantity : 0;
+    },
+    [items]
+  );
 
   const totalCount = items.reduce((sum, it) => sum + it.quantity, 0);
   const totalAmount = items.reduce((sum, it) => sum + it.price * it.quantity, 0);
