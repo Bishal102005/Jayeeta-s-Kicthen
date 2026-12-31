@@ -483,11 +483,12 @@ export const Menu: React.FC<MenuProps> = ({ categories = MENU_CATEGORIES }) => {
     return (
       <div
         key={item.id}
-        className="rounded-2xl p-3.5 sm:p-4 bg-[#161616]/95 border border-white/[0.08] hover:border-[#F4B860]/40 flex items-start justify-between gap-3 group transition-all duration-300 hover:bg-[#1E1E1E] shadow-sm hover:shadow-xl h-full"
+        className="rounded-2xl p-3.5 sm:p-4 bg-[#161616]/95 border border-white/[0.08] hover:border-[#F4B860]/40 flex flex-col justify-between gap-3 group transition-all duration-300 hover:bg-[#1E1E1E] shadow-sm hover:shadow-xl h-full"
       >
-        {/* Left: Dish Information */}
-        <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
-          <div>
+        {/* Top: Dish Information & Photo */}
+        <div className="flex items-start justify-between gap-3">
+          {/* Left: Dish Information */}
+          <div className="flex-1 min-w-0 py-0.5">
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
               {renderDietIndicator(item.diet)}
               {item.badge && (
@@ -514,56 +515,56 @@ export const Menu: React.FC<MenuProps> = ({ categories = MENU_CATEGORIES }) => {
             )}
           </div>
 
-          {/* Price & Add to Cart CTA */}
-          <div className="flex items-center justify-between mt-2.5 pt-1.5 border-t border-white/5 gap-2">
-            <span className="font-serif text-sm sm:text-base font-bold text-[#F4B860] tracking-tight shrink-0">
-              ₹{item.price}
-            </span>
-
-            {quantity === 0 ? (
-              <button
-                type="button"
-                onClick={() => addToCart(item)}
-                title={`Add ${item.name} to cart`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#E4572E] to-[#F36238] hover:from-[#d14720] hover:to-[#e4572e] text-white text-[11px] font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer shrink-0"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add to Cart</span>
-              </button>
-            ) : (
-              <div className="inline-flex items-center rounded-xl bg-[#0E0E0E] border border-[#F4B860]/50 shadow-sm overflow-hidden shrink-0">
-                <button
-                  type="button"
-                  onClick={() => updateQuantity(item.id, quantity - 1)}
-                  className="w-7 h-7 flex items-center justify-center text-[#A8A29A] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-6 text-center text-xs font-bold text-[#F4B860]">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => addToCart(item)}
-                  className="w-7 h-7 flex items-center justify-center text-[#A8A29A] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
+          {/* Right: Dish Photo Thumbnail */}
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-white/10 group-hover:border-[#F4B860]/40 transition-colors bg-[#0E0E0E]">
+            <img
+              src={item.image}
+              alt={item.name}
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+            />
           </div>
         </div>
 
-        {/* Right: Dish Photo Thumbnail */}
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-white/10 group-hover:border-[#F4B860]/40 transition-colors bg-[#0E0E0E]">
-          <img
-            src={item.image}
-            alt={item.name}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-          />
+        {/* Bottom: Full-Width Price & Add to Cart CTA */}
+        <div className="flex items-center justify-between pt-2.5 border-t border-white/5 gap-3">
+          <span className="font-serif text-sm sm:text-base font-bold text-[#F4B860] tracking-tight shrink-0">
+            ₹{item.price}
+          </span>
+
+          {quantity === 0 ? (
+            <button
+              type="button"
+              onClick={() => addToCart(item)}
+              title={`Add ${item.name} to cart`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#E4572E] to-[#F36238] hover:from-[#d14720] hover:to-[#e4572e] text-white text-[11px] font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer shrink-0"
+            >
+              <Plus className="w-3.5 h-3.5 shrink-0" />
+              <span>Add to Cart</span>
+            </button>
+          ) : (
+            <div className="inline-flex items-center rounded-xl bg-[#0E0E0E] border border-[#F4B860]/50 shadow-sm overflow-hidden shrink-0">
+              <button
+                type="button"
+                onClick={() => updateQuantity(item.id, quantity - 1)}
+                className="w-7 h-7 flex items-center justify-center text-[#A8A29A] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Decrease quantity"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="w-6 text-center text-xs font-bold text-[#F4B860]">
+                {quantity}
+              </span>
+              <button
+                type="button"
+                onClick={() => addToCart(item)}
+                className="w-7 h-7 flex items-center justify-center text-[#A8A29A] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Increase quantity"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );

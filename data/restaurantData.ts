@@ -1259,13 +1259,13 @@ export const COMBOS: ComboOffer[] = [
   {
     id: "combo-special-dosa-pan-lassi-cheese-omelette",
     title: "Jayeeta's Kitchen Special Dosa + Pan Lassi + Cheese Omelette",
-    price: "JUST 199/-",
-    badge: "JUST 199/-",
+    price: "JUST 210/-",
+    badge: "JUST 210/-",
     badgeType: "chef",
     description: "Our signature culinary feast: house special dosa, fragrant meetha paan lassi, and a rich cheesy omelette.",
     items: ["Jayeeta's Kitchen Special Dosa", "Fragrant Pan Lassi", "Cheese Omelette"],
     icon: "Award",
-    whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Jayeeta's Kitchen Special Dosa + Pan Lassi + Cheese Omelette Combo (JUST 199/-)",
+    whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Jayeeta's Kitchen Special Dosa + Pan Lassi + Cheese Omelette Combo (JUST 210/-)",
     image: "/menu/combo-special-dosa-pan-lassi-cheese-omelette.png",
   },
 ];

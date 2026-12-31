@@ -132,9 +132,9 @@ export const Combos: React.FC<CombosProps> = ({ combos = COMBOS }) => {
                       <button
                         type="button"
                         onClick={() => addToCart(combo)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#E4572E] to-[#F36238] text-white text-xs font-bold hover:shadow-lg transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-3 px-2.5 rounded-xl bg-gradient-to-r from-[#E4572E] to-[#F36238] text-white text-[11px] xl:text-xs font-bold whitespace-nowrap hover:shadow-lg transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
                       >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="w-3.5 h-3.5 shrink-0" />
                         <span>Add Combo to Cart • {combo.price}</span>
                       </button>
                     ) : (
