@@ -154,7 +154,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "90/-",
         priceNum: 90,
         diet: "veg",
-        image: "/menu/dosa-cheese-plain.jpg",
+        image: "/menu/dosa-cheese-plain.jpeg",
         subCategory: "Plain Dosa",
       },
       {
@@ -164,7 +164,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "80/-",
         priceNum: 80,
         diet: "veg",
-        image: "/menu/dosa-paneer-plain.jpg",
+        image: "/menu/dosa-paneer-plain.jpeg",
         subCategory: "Plain Dosa",
       },
       {
@@ -174,7 +174,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "115/-",
         priceNum: 115,
         diet: "veg",
-        image: "/menu/dosa-cheese-paneer-plain.jpg",
+        image: "/menu/dosa-cheese-paneer-plain.jpeg",
         subCategory: "Plain Dosa",
       },
       {
@@ -235,7 +235,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "90/-",
         priceNum: 90,
         diet: "veg",
-        image: "/menu/dosa-mayonnaise-masala.jpg",
+        image: "/menu/dosa-mayonnaise-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
@@ -245,7 +245,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "100/-",
         priceNum: 100,
         diet: "veg",
-        image: "/menu/dosa-paneer-masala.jpg",
+        image: "/menu/dosa-paneer-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
@@ -255,7 +255,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "110/-",
         priceNum: 110,
         diet: "veg",
-        image: "/menu/dosa-cheese-masala.jpg",
+        image: "/menu/dosa-cheese-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
@@ -265,7 +265,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "130/-",
         priceNum: 130,
         diet: "veg",
-        image: "/menu/dosa-cheese-paneer-masala.jpg",
+        image: "/menu/dosa-cheese-paneer-masala.jpeg",
         subCategory: "Masala Dosa",
       },
       {
@@ -347,7 +347,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "110/-",
         priceNum: 110,
         diet: "veg",
-        image: "/menu/dosa-butter-paneer-masala.jpg",
+        image: "/menu/dosa-butter-paneer-masala.jpeg",
         subCategory: "Butter Masala Dosa",
       },
       {
@@ -367,7 +367,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "120/-",
         priceNum: 120,
         diet: "veg",
-        image: "/menu/dosa-butter-cheese-masala.jpg",
+        image: "/menu/dosa-butter-cheese-masala.jpeg",
         subCategory: "Butter Masala Dosa",
       },
       {
@@ -377,7 +377,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "140/-",
         priceNum: 140,
         diet: "veg",
-        image: "/menu/dosa-butter-paneer-cheese-masala.jpg",
+        image: "/menu/dosa-butter-paneer-cheese-masala.jpeg",
         subCategory: "Butter Masala Dosa",
       },
       {
@@ -463,7 +463,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "70/-",
         priceNum: 70,
         diet: "veg",
-        image: "/menu/idli-fried.jpg",
+        image: "/menu/idli-fried.jpeg",
         badge: "Crispy Tawa",
       },
     ],
@@ -553,7 +553,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     icon: "Disc",
     badge: "Crispy",
     badgeType: "primary",
-    image: "/menu/vada.jpg",
+    image: "/menu/vada.jpeg",
     items: [
       {
         id: "vada-sambar",
@@ -574,7 +574,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "65/-",
         priceNum: 65,
         diet: "veg",
-        image: "/menu/vada-dahi.jpg",
+        image: "/menu/vada-dahi.jpeg",
         badge: "Cool Curd & Masala",
       },
     ],
@@ -684,7 +684,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "80/-",
         priceNum: 80,
         diet: "veg",
-        image: "/menu/chaat-chocolate-papdi.jpg",
+        image: "/menu/chaat-chocolate-papdi.jpeg",
         badge: "Sweet Fusion",
       },
     ],
@@ -1131,7 +1131,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "65/-",
         priceNum: 65,
         diet: "veg",
-        image: "/menu/lassi-butterscotch.jpg",
+        image: "/menu/lassi-butterscotch.png",
       },
     ],
   },
