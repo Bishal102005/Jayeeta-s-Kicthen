@@ -1211,7 +1211,7 @@ export const COMBOS: ComboOffer[] = [
     items: ["Butter Masala Dosa", "Hand-Churned Sweet Lassi"],
     icon: "UtensilsCrossed",
     whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Butter Masala Dosa + Lassi Combo (JUST 110/-)",
-    image: "/menu/combo-butter-masala-dosa-lassi.jpg",
+    image: "/menu/combo-butter-masala-dosa-lassi.png",
   },
   {
     id: "combo-oats-omelette-idli-lassi",
@@ -1223,7 +1223,7 @@ export const COMBOS: ComboOffer[] = [
     items: ["Oats Omelette", "Steamed Idli (2 pcs)", "Hand-Churned Sweet Lassi"],
     icon: "Dumbbell",
     whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Oats Omelette + Idli + Lassi Combo (JUST 110/-)",
-    image: "/menu/combo-oats-omelette-idli-lassi.jpg",
+    image: "/menu/combo-oats-omelette-idli-lassi.png",
   },
   {
     id: "combo-papdi-chaat-cheese-uttapam-orange-mojito",
@@ -1235,7 +1235,7 @@ export const COMBOS: ComboOffer[] = [
     items: ["Papdi Chaat", "Cheese Uttapam", "Chilled Orange Mojito"],
     icon: "SunMedium",
     whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Papdi Chaat + Cheese Uttapam + Orange Mojito Combo (JUST 199/-)",
-    image: "/menu/combo-papdi-chaat-cheese-uttapam-orange-mojito.jpg",
+    image: "/menu/combo-papdi-chaat-cheese-uttapam-orange-mojito.png",
   },
   {
     id: "combo-special-dosa-pan-lassi-cheese-omelette",
@@ -1247,7 +1247,7 @@ export const COMBOS: ComboOffer[] = [
     items: ["Jayeeta's Kitchen Special Dosa", "Fragrant Pan Lassi", "Cheese Omelette"],
     icon: "Award",
     whatsappMessage: "Hi Jayeeta's Kitchen! I would like to order the Jayeeta's Kitchen Special Dosa + Pan Lassi + Cheese Omelette Combo (JUST 199/-)",
-    image: "/menu/combo-special-dosa-pan-lassi-cheese-omelette.jpg",
+    image: "/menu/combo-special-dosa-pan-lassi-cheese-omelette.png",
   },
 ];
 
